@@ -27,6 +27,13 @@ function getAuthErrorStatus(error: unknown) {
   return undefined;
 }
 
+function getAuthErrorCode(error: unknown) {
+  if (error instanceof Error && "code" in error && typeof error.code === "string") {
+    return error.code;
+  }
+  return undefined;
+}
+
 function getSafeAuthErrorMessage(error: Error) {
   return error.message
     .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[adresse masquée]")
@@ -96,6 +103,12 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
           },
         });
         if (authError) throw authError;
+        // Supabase masks duplicate addresses as a successful response when confirmation is enabled.
+        if (data.user?.identities?.length === 0) {
+          setError(true);
+          setMessage("Cette adresse e-mail est déjà utilisée. Connectez-vous ou utilisez une autre adresse.");
+          return;
+        }
         if (data.session) {
           router.replace(nextPath);
           router.refresh();
@@ -138,11 +151,14 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
       logAuthFailure(mode, authError);
       setError(true);
       const authStatus = getAuthErrorStatus(authError);
+      const authCode = getAuthErrorCode(authError);
       setMessage(
         mode === "signup"
-          ? authStatus !== undefined && authStatus >= 500
-            ? "Supabase a rencontré une erreur pendant l’inscription. Consultez Authentication → Logs ; si l’erreur concerne l’envoi d’e-mail, vérifiez les identifiants SMTP Brevo."
-            : "Inscription impossible pour le moment. Vérifiez les réglages Auth du projet Supabase."
+          ? authCode === "user_already_exists" || authCode === "email_exists"
+            ? "Cette adresse e-mail est déjà utilisée. Connectez-vous ou utilisez une autre adresse."
+            : authStatus !== undefined && authStatus >= 500
+              ? "Supabase a rencontré une erreur pendant l’inscription. Consultez Authentication → Logs ; si l’erreur concerne l’envoi d’e-mail, vérifiez les identifiants SMTP Brevo."
+              : "Inscription impossible pour le moment. Vérifiez les réglages Auth du projet Supabase."
           : mode === "forgot"
             ? "Le lien de réinitialisation n’a pas pu être demandé."
             : mode === "reset"
