@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandMark } from "@/components/BrandMark";
 
 const linkGroups = [
   {
@@ -31,9 +32,7 @@ export function Footer() {
               href="/"
               className="inline-flex items-center gap-3 text-xl font-bold tracking-tight text-apple-dark-900 dark:text-apple-light-50"
             >
-              <span className="grid size-10 place-items-center rounded-xl bg-apple-primary text-sm text-white shadow-sm">
-                T
-              </span>
+              <BrandMark className="size-10" />
               TECHUNIV
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-6 text-apple-gray-600 dark:text-apple-gray-400">

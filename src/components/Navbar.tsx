@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, Moon, Sun, UserRound, X } from "lucide-react";
 import type { AuthChangeEvent, Session, User } from "@supabase/supabase-js";
+import { BrandMark } from "@/components/BrandMark";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import { getUserDisplayName } from "@/lib/user-display-name";
 
@@ -72,8 +73,9 @@ export function Navbar() {
         <Link
           href="/"
           onClick={closeMenu}
-          className="shrink-0 text-xl font-bold text-apple-dark-900 dark:text-apple-light-50 sm:text-2xl"
+          className="inline-flex shrink-0 items-center gap-2.5 text-xl font-bold text-apple-dark-900 dark:text-apple-light-50 sm:text-2xl"
         >
+          <BrandMark className="size-9" />
           TECHUNIV
         </Link>
         <div className="hidden items-center gap-4 xl:flex">

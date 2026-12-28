@@ -1,6 +1,6 @@
 # TECHUNIV
 
-Plateforme de présentation et de prise de contact pour TECHUNIV, une micro-entreprise de services numériques et d'accompagnement à la formation.
+Prototype TECHUNIV réalisé dans le cadre d'un test de recrutement : présentation de projets numériques, prise de contact et demandes de formation.
 
 ## Technologies
 
@@ -21,13 +21,13 @@ Plateforme de présentation et de prise de contact pour TECHUNIV, une micro-entr
 - Proposition de parcours de formation personnalisée envoyée par e-mail lorsque Brevo est configuré.
 - Comptes visiteurs avec confirmation d’adresse e-mail, connexion, déconnexion et récupération de mot de passe via Supabase Auth.
 
-Les articles et sujets R&D affichés sont encore des exemples à remplacer ou à confirmer avec les contenus réels de TECHUNIV. La page Projets présente les démonstrations `public/videos/video_1.mp4` (pharmacie de garde sur WhatsApp) et `public/videos/video_2.mp4` (MyBiblio). Aucune interface d'administration n'est incluse.
+Le contenu éditorial du blog, le mot du freelancer et les sujets R&D sont des exemples préparés pour ce test de recrutement. Les deux démonstrations vidéo présentent des projets sur lesquels le candidat indique avoir travaillé : `public/videos/video_1.mp4` (pharmacie de garde sur WhatsApp) et `public/videos/video_2.mp4` (MyBiblio). Aucune interface d'administration n'est incluse.
 
 ## Portée réelle et éléments à finaliser
 
-- Le blog est alimenté par des données statiques dans le code, pas par un CMS. Les auteurs, dates, articles et le parcours affichés doivent être confirmés ou remplacés par des contenus authentiques avant une présentation publique.
+- Le blog est alimenté par des données statiques dans le code, pas par un CMS. Ses articles, signatures, dates et le mot du freelancer sont des exemples de démonstration propres au test de recrutement.
 - Les sujets R&D sont présentés comme des pistes à étudier ; ils ne prétendent pas être des expérimentations ou résultats déjà validés.
-- L'e-mail de formation est une première trame générée par règles à partir du niveau et des objectifs. Ce n'est pas encore une maquette de cours détaillée, un devis, ni un programme vérifié par un formateur.
+- L'e-mail de formation est une première trame générée par règles à partir du niveau et des objectifs. Dans le cadre du test, elle illustre une proposition initiale à personnaliser lors d'un échange ; ce n'est pas un devis ni un programme validé par un formateur.
 - Les commentaires sont stockés en attente de modération. Leur approbation se fait directement dans Supabase ; il n'existe pas d'interface d'administration.
 - La persistance et les notifications nécessitent un projet Supabase configuré avec le schéma indiqué ci-dessous ainsi que des identifiants Brevo valides. Une notification e-mail en échec ne supprime pas la demande enregistrée.
 - Les vidéos des projets sont présentes dans le dépôt. Le navigateur peut bloquer l'autoplay ; les commandes manuelles restent disponibles.
@@ -56,7 +56,7 @@ Renseignez ensuite les variables dans `.env.local` :
 | `BREVO_API_KEY` | Clé API Brevo, conservée uniquement côté serveur |
 | `BREVO_FROM_EMAIL` | Adresse expéditeur enregistrée et vérifiée dans Brevo |
 | `BREVO_REPLY_TO_EMAIL` | Adresse qui recevra les réponses envoyées par les candidats à la proposition de formation |
-| `TECHUNIV_NOTIFICATION_EMAIL` | Boîte interne recevant les alertes pour chaque commentaire, demande projet et demande de formation |
+| `TECHUNIV_NOTIFICATION_EMAIL` | Boîte interne qui reçoit les commentaires, demandes projet et demandes de formation (exemple : `techunivcompany@gmail.com`) |
 
 Le fichier `.env.local` est exclu de Git. Ne copiez jamais les clés secrètes dans le code, les captures d'écran ou les variables `NEXT_PUBLIC_*`.
 
@@ -88,7 +88,7 @@ Ouvrez l’adresse locale affichée par `pnpm dev` (Next.js peut choisir le port
 
 Les routes refusent les origines navigateur étrangères, limitent le corps des requêtes, valident les champs et appliquent un quota par adresse IP à l'aide de la fonction SQL avant d'accéder aux tables. Les commentaires exigent une modération manuelle via Supabase avant publication. La table de quotas conserve un hash, jamais l'adresse IP elle-même.
 
-Après l'enregistrement réussi, Brevo envoie un e-mail d'alerte à `TECHUNIV_NOTIFICATION_EMAIL` pour les projets, les commentaires et les formations. En cas d'échec de notification, la demande reste enregistrée dans Supabase et le formulaire le signale. Pour une formation, le candidat reçoit séparément la proposition automatique à son adresse ; l'expéditeur est `BREVO_FROM_EMAIL`. `BREVO_REPLY_TO_EMAIL` désigne l'adresse qui recevra une réponse du candidat à cette proposition. Dans l'alerte interne, le champ « Répondre » est dirigé vers l'adresse du demandeur pour faciliter le suivi.
+Après l'enregistrement réussi, Brevo envoie l'alerte des commentaires, demandes projet et demandes de formation à `TECHUNIV_NOTIFICATION_EMAIL` (pour ce projet : `techunivcompany@gmail.com`). Le champ « Répondre » de ces alertes est dirigé vers l'adresse communiquée par le demandeur afin que TECHUNIV puisse lui répondre directement. En cas d'échec d'envoi, la demande reste enregistrée dans Supabase et le formulaire le signale. Pour une formation, le candidat reçoit séparément sa première proposition par e-mail ; `BREVO_REPLY_TO_EMAIL` indique l'adresse TECHUNIV à laquelle il peut répondre.
 
 ## Comptes visiteurs
 
