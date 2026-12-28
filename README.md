@@ -92,7 +92,17 @@ Après l'enregistrement réussi, Brevo envoie l'alerte des commentaires, demande
 
 ## Comptes visiteurs
 
-L'inscription, la confirmation par lien, la connexion, la déconnexion et la réinitialisation du mot de passe utilisent Supabase Auth. Après l'inscription, le visiteur ouvre le lien envoyé par e-mail ; celui-ci revient sur `/auth/callback`, confirme le compte et redirige vers la page demandée. La messagerie peut ouvrir ce lien dans un nouvel onglet : le navigateur ou la messagerie contrôle ce comportement, pas le site. Les sessions sont conservées dans des cookies gérés par `@supabase/ssr`. Activez **Confirm email** dans Supabase Auth et configurez le modèle **Confirm signup** pour utiliser `{{ .ConfirmationURL }}`. Configurez les URL de redirection autorisées en fonction de l'adresse réellement utilisée, par exemple `http://127.0.0.1:3001/auth/callback` si le serveur démarre sur ce port, ainsi que l'URL de production après déploiement.
+L'inscription, la confirmation par lien, la connexion, la déconnexion et la réinitialisation du mot de passe utilisent Supabase Auth. Les modèles **Confirm signup** et **Reset password** doivent utiliser `{{ .TokenHash }}` avec `/auth/callback` (`type=email` pour la confirmation et `type=recovery` pour la récupération). Le callback vérifie le jeton côté serveur et redirige vers la destination de même origine demandée ; contrairement au flux PKCE basé sur `{{ .ConfirmationURL }}`, il fonctionne aussi si le lien est ouvert dans un autre navigateur ou appareil. Les sessions sont conservées dans des cookies gérés par `@supabase/ssr`. Activez **Confirm email** dans Supabase Auth et autorisez les redirections utilisées en production et en développement, par exemple `http://127.0.0.1:3001/auth/callback`.
+
+Utilisez ces liens dans les modèles Supabase :
+
+```html
+<!-- Confirm signup -->
+<a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&amp;type=email&amp;redirect_to={{ .RedirectTo }}">Confirmer mon adresse e-mail</a>
+
+<!-- Reset password -->
+<a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&amp;type=recovery&amp;redirect_to={{ .RedirectTo }}">Réinitialiser mon mot de passe</a>
+```
 
 Attention : pour les projets Supabase gratuits créés à partir du 3 juin 2026, les modèles d'e-mail ne sont pas modifiables avec le service d'e-mail intégré. Il faut configurer un SMTP personnalisé ou un Send Email Hook. La clé API Brevo utilisée pour les e-mails du site ne configure pas à elle seule les e-mails Supabase Auth ; le SMTP Brevo doit être configuré séparément dans Supabase. Les visiteurs peuvent lire les pages sans compte ; un compte confirmé est nécessaire pour commenter ou envoyer les formulaires.
 
@@ -106,7 +116,7 @@ Le dépôt GitHub est relié au projet Vercel `techuniv`. Le frontend Next.js et
 
 - Configurez les sept variables listées dans `.env.example` dans les variables d'environnement Vercel. Les clés serveur doivent rester sensibles et ne jamais utiliser le préfixe `NEXT_PUBLIC_`.
 - Réservez les clés de production à l'environnement **Production**. Pour les déploiements Preview, utilisez un projet Supabase de test et ses propres clés, afin que les aperçus ne modifient pas les données réelles.
-- Après le premier déploiement, configurez dans Supabase Auth l'URL du site de production et autorisez son URL `/auth/callback` dans les redirections. Configurez également le SMTP Supabase pour les e-mails de confirmation et de récupération ; la clé Brevo du site ne configure pas le SMTP de Supabase Auth.
+- Après le premier déploiement, configurez dans Supabase Auth l'URL du site de production et autorisez son URL `/auth/callback` dans les redirections. Configurez les modèles **Confirm signup** et **Reset password** avec les liens `TokenHash` ci-dessus, ainsi que le SMTP Supabase ; la clé Brevo du site ne configure pas le SMTP de Supabase Auth.
 - Vérifiez le schéma et les permissions RLS dans le projet Supabase choisi avant d'y enregistrer des demandes réelles. Ne relancez pas aveuglément une migration sur une base contenant déjà des données.
 - Vérifiez l'inscription, la connexion, les formulaires, les e-mails et l'expérience mobile sur le domaine de production. Les modifications des variables `NEXT_PUBLIC_*` nécessitent un nouveau build.
 
