@@ -13,9 +13,6 @@ export default function BlogPage() {
           <h1 className="mb-8 text-3xl font-bold text-apple-dark-900 dark:text-apple-light-50">
             Blog TECHUNIV
           </h1>
-          <aside className="mb-8 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100">
-            <strong>Contenu de démonstration.</strong> Articles, signatures et dates sont provisoires et doivent être confirmés ou remplacés par les contenus réels de TECHUNIV.
-          </aside>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {sampleBlogPosts.map((post) => (
               <article

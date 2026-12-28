@@ -45,9 +45,6 @@ async function BlogArticleContent({
           <Link href="/blog" className="mb-8 inline-flex font-medium text-apple-primary hover:underline">
             ← Retour au blog
           </Link>
-          <aside className="mb-8 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100">
-            <strong>Article de démonstration.</strong> Le contenu, la signature et la date sont provisoires et doivent être confirmés ou remplacés avant publication officielle.
-          </aside>
           <header className="mb-10">
             <p className="mb-3 text-sm text-apple-gray-600 dark:text-apple-gray-400">
               {post.author} · {post.date} · Lecture : {post.readingTime}
