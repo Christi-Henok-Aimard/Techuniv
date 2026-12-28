@@ -102,4 +102,12 @@ Les démonstrations sont servies depuis `public/videos/video_1.mp4` et `public/v
 
 ## Déploiement
 
-Sur Vercel, configurez les mêmes variables d'environnement pour chaque environnement utilisé, puis déployez le dépôt GitHub. Après toute modification d'une variable `NEXT_PUBLIC_*`, reconstruisez l'application. Les URLs GitHub et Vercel ne sont pas encore renseignées dans ce dépôt.
+Le dépôt GitHub est relié au projet Vercel `techuniv`. Le frontend Next.js et ses routes API sont déployés ensemble ; Supabase reste l'hébergeur de PostgreSQL et de l'authentification.
+
+- Configurez les sept variables listées dans `.env.example` dans les variables d'environnement Vercel. Les clés serveur doivent rester sensibles et ne jamais utiliser le préfixe `NEXT_PUBLIC_`.
+- Réservez les clés de production à l'environnement **Production**. Pour les déploiements Preview, utilisez un projet Supabase de test et ses propres clés, afin que les aperçus ne modifient pas les données réelles.
+- Après le premier déploiement, configurez dans Supabase Auth l'URL du site de production et autorisez son URL `/auth/callback` dans les redirections. Configurez également le SMTP Supabase pour les e-mails de confirmation et de récupération ; la clé Brevo du site ne configure pas le SMTP de Supabase Auth.
+- Vérifiez le schéma et les permissions RLS dans le projet Supabase choisi avant d'y enregistrer des demandes réelles. Ne relancez pas aveuglément une migration sur une base contenant déjà des données.
+- Vérifiez l'inscription, la connexion, les formulaires, les e-mails et l'expérience mobile sur le domaine de production. Les modifications des variables `NEXT_PUBLIC_*` nécessitent un nouveau build.
+
+Une fois l'intégration GitHub active, les nouveaux commits sur `main` déclenchent un déploiement de production ; les autres branches servent aux aperçus si leurs variables Preview sont configurées.
